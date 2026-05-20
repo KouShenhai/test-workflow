@@ -1,7 +1,9 @@
 name: Check Hardware Specs
 on: 
   workflow_dispatch: # 允许在 Actions 页面手动触发
-
+  push:
+    branches:
+      - main       # 只要推送到 main 分支就会触发
 jobs:
   check-specs:
     runs-on: ubuntu-latest
