@@ -1,0 +1,16 @@
+name: Check Hardware Specs
+on: 
+  workflow_dispatch: # 允许在 Actions 页面手动触发
+
+jobs:
+  check-specs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show System Info
+        run: |
+          echo "========== CPU 核心数 =========="
+          nproc
+          echo "========== 内存信息 =========="
+          free -h
+          echo "========== 磁盘空间 =========="
+          df -h /
